@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marie Curie – Mulheres que Marcaram a História</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a192f;
+            /* Azul Noturno */
+            --secondary: #112240;
+            /* Azul Escuro Brilhante */
+            --accent: #64ffda;
+            /* Verde "Rádio" fluorescente (Ciência) */
+            --text-main: #ccd6f6;
+            /* Branco Gelo/Acinzentado */
+            --text-light: #8892b0;
+            --white: #ffffff;
+            --gold: #ffd700;
+            /* Elementos de Prêmio/Vitória */
+
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-light);
+            background-color: var(--primary);
+            line-height: 1.7;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-main);
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+            z-index: 1000;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 10px 30px -10px rgba(2, 12, 27, 0.7);
+            padding: 10px 40px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent);
+            border-color: rgba(100, 255, 218, 0.3);
+            background: rgba(100, 255, 218, 0.05);
+        }
+
+        /* ========== HERO (CAPA ACADÊMICA) ========== */
+        .hero {
+            position: relative;
+            padding: 160px 20px 100px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Fundo científico abstrato */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            background: radial-gradient(circle at 50% 50%, rgba(100, 255, 218, 0.06) 0%, transparent 40%);
+            animation: pulseBg 10s infinite alternate;
+        }
+
+        @keyframes pulseBg {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.1);
+            }
+        }
+
+        .school-identity {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .badge {
+            background: var(--secondary);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            color: var(--text-main);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .badge.accent {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .hero h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            color: var(--accent);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            color: var(--text-main);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 18px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ========== SEÇÕES GERAIS ========== */
+        .section {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 50px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .section-header::after {
+            content: '';
+            height: 1px;
+            flex: 1;
+            background: rgba(100, 255, 218, 0.2);
+        }
+
+        .section-num {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent);
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            color: var(--text-main);
+        }
+
+        /* ========== LAYOUT GRID E LISTAS ========== */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .text-block p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul.topic-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        ul.topic-list li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        ul.topic-list li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--accent);
+            font-size: 18px;
+        }
+
+        /* ========== IMAGENS (FIGURES) ========== */
+        figure {
+            margin: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--accent);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        figure::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--accent);
+            mix-blend-mode: multiply;
+            opacity: 0.3;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        figure:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 10px 10px 0 var(--accent);
+        }
+
+        figure:hover::after {
+            opacity: 0;
+        }
+
+        figure img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            cursor: zoom-in;
+            transition: transform 0.4s ease;
+        }
+
+        figure:hover img {
+            transform: scale(1.05);
+        }
+
+        figcaption {
+            padding: 12px;
+            font-size: 13px;
+            color: var(--primary);
+            background: var(--accent);
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .img-placeholder {
+            width: 100%;
+            height: 350px;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        /* ========== CAIXAS (CARDS) ========== */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--secondary);
+            border-radius: var(--radius-md);
+            padding: 25px;
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: #172a45;
+        }
+
+        .card h3 {
+            color: var(--text-main);
+            font-size: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .card p {
+            font-size: 15px;
+            color: var(--text-light);
+        }
+
+        /* Especial card destaque ouro */
+        .card.gold-card {
+            border-top: 3px solid var(--gold);
+        }
+
+        .card.gold-card h3 {
+            color: var(--gold);
+        }
+
+        /* ========== REFLEXÃO CRÍTICA ========== */
+        .critica-box {
+            background: linear-gradient(135deg, var(--secondary) 0%, #172a45 100%);
+            border-left: 4px solid var(--accent);
+            padding: 35px 40px;
+            border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+            margin-bottom: 30px;
+        }
+
+        .critica-box h3 {
+            color: var(--text-main);
+            margin-bottom: 10px;
+            font-size: 20px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .critica-box p {
+            color: var(--text-light);
+            font-size: 16px;
+        }
+
+        /* ========== SCROLL REVEAL ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 80px;
+            background: var(--secondary);
+            font-size: 14px;
+        }
+
+        /* ========== LIGHTBOX ========== */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(5px);
+            cursor: zoom-out;
+        }
+
+        .lightbox-content {
+            position: relative;
+            z-index: 1;
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--accent);
+        }
+
+        .lightbox-caption {
+            color: var(--accent);
+            text-align: center;
+            margin-top: 15px;
+            font-size: 15px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: 40px;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        /* ========== RESPONSIVO ========== */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px;
+                flex-wrap: wrap;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 140px;
+            }
+
+            .critica-box {
+                padding: 20px;
+            }
+
+            /* Inverte a ordem na versão mobile para ver a imagem antes do texto */
+            .mobile-reverse {
+                display: flex;
+                flex-direction: column-reverse;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR ESPIÃO -->
+    <nav class="navbar" id="navbar">
+        <a href="#introducao" class="nav-link">Introdução</a>
+        <a href="#historia" class="nav-link">História</a>
+        <a href="#dificuldades" class="nav-link">Desigualdade</a>
+        <a href="#conquistas" class="nav-link">Conquistas</a>
+        <a href="#conclusao" class="nav-link">Conclusão</a>
+        <a href="#reflexao" class="nav-link accent">Reflexão Especial</a>
+    </nav>
+
+    <!-- CAPA -->
+    <header class="hero">
+        <div class="school-identity reveal">
+            <span class="badge">Escola Professor Caetano Azeredo</span>
+            <span class="badge">Profª. Ileana</span>
+            <span class="badge accent">Alunos: Miguel, Guilherme, Ryhan, Arthur</span>
+        </div>
+        <h2 class="reveal">Mulheres que Marcaram a História</h2>
+        <h1 class="reveal">Marie Curie</h1>
+        <p class="reveal">A vida e o legado da mente brilhante que revolucionou a ciência mundial e desafiou os
+            preconceitos de sua época.</p>
+    </header>
+
+    <!-- 1. INTRODUÇÃO -->
+    <section class="section" id="introducao">
+        <div class="section-header reveal">
+            <span class="section-num">01.</span>
+            <h2 class="section-title">Apresentação</h2>
+        </div>
+
+        <div class="content-grid">
+            <div class="text-block reveal">
+                <p>Nascida <strong>Maria Salomea Skłodowska</strong> em 1867 na Polônia, e posteriormente naturalizada
+                    francesa, Marie Curie foi uma pesquisadora pioneira nos estudos mundiais de física e da química
+                    química.</p>
+
+                <h3
+                    style="color: var(--text-main); margin: 25px 0 10px; font-family: 'Inter', sans-serif; font-size: 18px;">
+                    Por que a escolhemos?</h3>
+                <ul class="topic-list">
+                    <li>Primeira mulher da história mundial a ganhar um Prêmio Nobel.</li>
+                    <li><strong>Única pessoa na história</strong> a conquistar prêmios Nobel em duas áreas científicas
+                        inteiramente diferentes (Física e Química).</li>
+                    <li>Sua vida inteira de superação representa a queda impiedosa das barreiras do machismo acadêmico
+                        que dominou os séculos passados.</li>
+                </ul>
+            </div>
+            <figure class="reveal">
+                <div class="img-placeholder">
+                    <img src="maria.jfif" alt="Retrato de Marie Curie" onerror="this.style.display='none';"
+                        data-lightbox data-caption="Marie Curie em seu período de descobertas e estudos experimentais.">
+                </div>
+                <figcaption>Foi a mente que cunhou a palavra "Radioatividade".</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- 2. HISTÓRIA DE VIDA -->
+    <section class="section" id="historia">
+        <div class="section-header reveal">
+            <span class="section-num">02.</span>
+            <h2 class="section-title">Formação e Trajetória</h2>
+        </div>
+
+        <div class="content-grid mobile-reverse">
+            <figure class="reveal">
+                <div class="img-placeholder">
+                    <img src="maria2.jfif" alt="A Universidade de Sorbonne antiga" onerror="this.style.display='none';"
+                        data-lightbox
+                        data-caption="Universidade de Sorbonne, em Paris, local que Marie transformou com sua excelência.">
+                </div>
+                <figcaption>Formou-se em Paris após anos de pobreza extrema.</figcaption>
+            </figure>
+
+            <div class="text-block reveal">
+                <ul class="topic-list">
+                    <li><strong>Juventude Proibida:</strong> Cresceu na Polônia sob ferrenho domínio russo. Em sua
+                        terra, as portas do estudo formal superior eram literalmente barradas com placa restrita apenas
+                        a matrículas aos homens.</li>
+                    <li><strong>O Ensino Clandestino ("Universidade Volante"):</strong> Com sede intelectual, precisou
+                        estudar ciências escondida em uma estrutura de ensino patriota não-oficial e proibida por lei,
+                        trocando de locais à noite para não ser presa.</li>
+                    <li><strong>A Fuga a Paris (1891):</strong> Juntando moedas e comendo apenas pão e manteiga nas
+                        aulas para poder continuar seus estudos, ela formou-se em Física com nota máxima na conceituada
+                        Universidade de Sorbonne.</li>
+                    <li><strong>O Encontro do Século:</strong> Lá, conheceu o pesquisador Pierre Curie, com quem
+                        formaria sua base matrimonial e laboratorial primária.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. DESIGUALDADE DE GÊNERO -->
+    <section class="section" id="dificuldades">
+        <div class="section-header reveal">
+            <span class="section-num">03.</span>
+            <h2 class="section-title">O Machismo na Ciência</h2>
+        </div>
+
+        <div class="cards-container">
+            <div class="card reveal">
+                <h3>🚫 Proibição Acadêmica Lícita</h3>
+                <p>Na sua juventude Polonesa, não se tratava de "descaso" mas sim lei proibitiva vigente da
+                    constituição: Mulheres não podiam pegar certificados ou realizar exames avaliativos no império.</p>
+            </div>
+            <div class="card reveal gold-card">
+                <h3>🏆 Roubo (Quase) de Intelecto</h3>
+                <p>Quando a descoberta radioativa atraiu o Prêmio Nobel de Física (1903), o comitê acadêmico masculino
+                    iria entregar a honraria somente para seu esposo (Pierre) e a outro cientista de parceria de
+                    pesquisa. Pierre negou receber, forçando a diretoria a acrescentar o nome fundamental de Marie.</p>
+            </div>
+            <div class="card reveal">
+                <h3>🕵️ A Sombra de Ser "A Esposa"</h3>
+                <p>Mesmo lecionando maravilhosamente e assumindo cadeiras na academia (sendo a primeira professora
+                    mulher na França), a mídia local sempre noticiava ela de maneira coadjuvante como "a mulher
+                    auxiliadora romântica do laboratório de Pierre".</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CONQUISTAS -->
+    <section class="section" id="conquistas">
+        <div class="section-header reveal">
+            <span class="section-num">04.</span>
+            <h2 class="section-title">Ações que Marcaram o Mundo</h2>
+        </div>
+
+        <div class="content-grid">
+            <div class="text-block reveal">
+                <ul class="topic-list">
+                    <li><strong>Descoberta Tabela Periódica:</strong> Purificou experimentalmente dois elementos
+                        químicos inéditos e poderosos da terra: o <em>Polônio</em> e o raríssimo <em>Rádio</em>.</li>
+                    <li><strong>Nobel Solitário (1911):</strong> Confirmando por terra as desconfianças machistas que
+                        duvidavam dela pós-viuvez, ela ganhou isoladamente e no seu nome individual o Nobel de Química
+                        na época de ouro.</li>
+                    <li><strong>"Pequenos Curies" no Front:</strong> Durante a Primeira Guerra Mundial (1914), montou
+                        unidades móveis improvisadas de equipamentos gigantescos de Raio-X ("Les Petites Curies") em
+                        caminhonetes, treinou mulheres para utilizá-los nas trincheiras e auxiliou mais de 1 Milhão de
+                        soldados para cirurgias precisas, salvando infindáveis amputações de soldados sangrando a tiros.
+                    </li>
+                </ul>
+            </div>
+            <figure class="reveal">
+                <div class="img-placeholder">
+                    <img src="maria3.webp" alt="Módulos Móveis de Raio X Primeira Guerra"
+                        onerror="this.style.display='none';" data-lightbox
+                        data-caption="Os 'Pequenos Curies' - O uso da radiografia na Primeira Guerra, onde Curie agiu em campo aberto.">
+                </div>
+                <figcaption>O uso solidário da ciência nas trincheiras.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- 5. CONCLUSÃO -->
+    <section class="section" id="conclusao">
+        <div class="section-header reveal">
+            <span class="section-num">05.</span>
+            <h2 class="section-title">O Fim e O Legado Cívico</h2>
+        </div>
+
+        <div class="cards-container">
+            <div class="card reveal">
+                <h3>🧪 Ciência Solidária</h3>
+                <p>Curie e seu esposo ativamente e teimosamente rejeitaram patentear ou colocar direitos financeiros no
+                    meio tecnológico de suas descobertas de uso do Rádio para exploração. Liberaram tudo grátis
+                    publicamente para garantir e viabilizar os tratamentos em hospitais contra câncer.</p>
+            </div>
+            <div class="card reveal">
+                <h3>☢️ Um Sacrifício Extremo e Fim</h3>
+                <p>A radiação não era descrita perigosa como é hoje e era uma novidade misteriosa. Ao dormir com tubos
+                    radiantes na cômoda da cama e se submeter constantemente a partículas no laboratório sem luvas
+                    isoladoras ou chumbo, envenenou sua estrutura medular óssea, morrendo da Leucemia terminal como o
+                    estardalhaço último para a ciência humana.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. REFLEXÃO CRÍTICA (OBRIGATÓRIO) -->
+    <section class="section" id="reflexao" style="margin-top: 50px;">
+        <div class="section-header reveal"
+            style="border-bottom: 2px solid var(--gold); padding-bottom: 20px; display: inline-block;">
+            <h2 class="section-title" style="color: var(--gold);">⚠️ Reflexão Crítica do Trabalho</h2>
+        </div>
+
+        <div class="critica-box reveal">
+            <h3>I. Quais Desigualdades de Gênero a personagem enfrentou em foco?</h3>
+            <p>Curie tomou apagamento na premiação final de sua maior descoberta pelos próprios colegas; o sistema
+                legislativo banidor feminino da matriz russa para estudo e formação unviersitária a privaram de
+                aprendizado local; e uma constante cobrança midiática que enxergava e creditava as conquistas como
+                "obras conjugais guiadas ou apadrinhadas por um homem tutor."</p>
+        </div>
+
+        <div class="critica-box reveal">
+            <h3>II. Conexões da biografia com as Lutas dos Direitos das Mulheres:</h3>
+            <p>Sua biografia grita a lógica real e repetitiva da história que aponta que as mulheres, historicamente e
+                socialmente, precisam empenhar trabalho redobrado e demonstrar competências geniais extremadas
+                simplesmente para garantirem um pódio básico, servindo de símbolo e alerta realçando a força intelectual
+                do gênero que a ciência subestimava.</p>
+        </div>
+
+        <div class="critica-box reveal">
+            <h3>III. Existem desafios e teto de cristal semelhantes hoje na sociologia real?</h3>
+            <p>Certamente que sim. O que os historiadores e sociólogos mapeiam e chamam de <strong>"O Efeito
+                    Matilda"</strong> na Sociologia contemporânea comprova estatisticamente que a produção laboratorial
+                ou papers criados pelas colegas femininas frequentemente recebem seus devidos e vastos devidos aos
+                chefes homens nos laboratórios, assim como de prêmios ocultos. As áreas exatas pesadas de C.T.E.M.
+                sofrem baixos impulsos educacionais para a criançada feminina por culpa do pre-tabú base.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Alunos: Miguel, Guilherme, Ryhan & Arthur</p>
+        <p style="opacity: 0.5; margin-top: 5px;">Mulheres que Marcaram a História - Escola Prof Caetano
+            Azeredo</p>
+    </footer>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar Imagem Ampliada">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Fechar lightbox">×</button>
+        <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+        <div class="lightbox-content">
+            <img id="lightboxImg" src="" alt="Imagem ampliada">
+            <p id="lightboxCaption" class="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // 1. Navbar Navbar ScrollSpy
+        const navbar = document.getElementById('navbar');
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // 2. Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 3. Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxBackdrop = document.getElementById('lightboxBackdrop');
+
+        document.querySelectorAll('img[data-lightbox]').forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightboxCaption.textContent = img.getAttribute('data-caption') || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            document.body.style.overflow = '';
+            setTimeout(() => { lightboxImg.src = ''; }, 300);
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxBackdrop.addEventListener('click', closeLightbox);
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+        });
+    </script>
+</body>
+
+</html>
